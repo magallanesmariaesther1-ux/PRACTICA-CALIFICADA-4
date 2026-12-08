@@ -77,3 +77,12 @@ capture.output(sessionInfo(),
                file = "resultados/sesion.txt")
 
 cat("Todos los resultados se guardaron correctamente.")
+# Interpretacion de la correlacion
+ valor_r <- unname(correlacion$estimate)
+ valor_p <- correlacion$p.value
+ interpretacion <- if (valor_p < 0.05 && valor_r > 0) {
+   "Existe una relacion positiva y significativa entre las horas de estudio y el puntaje."
+ } else {
+   "No se encontro una relacion positiva estadisticamente significativa."
+ }
+ writeLines(c("INTERPRETACION DE LA CORRELACION", interpretacion), "resultados/interpretacion.txt")
